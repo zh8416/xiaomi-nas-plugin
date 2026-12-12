@@ -8,7 +8,7 @@
 - 构建脚本、依赖及源码说明：https://github.com/userdocs/qbittorrent-nox-static
 - 发布：https://github.com/userdocs/qbittorrent-nox-static/releases/tag/release-5.3.0_v2.1.2
 - ARM64 文件：`aarch64-qbittorrent-nox`
-- SHA-256：`5e4eeeea0ca58f551f21d4071a9f97dca47fc27f9884214e12eb2cde113d8843`
+- SHA-256：`ac1e57089795270489491320c5fff0ceaed8e8910cf3abb6be597879408eb033`
 
 通用源码不提交 qBittorrent 二进制；完整离线套件在构建时下载并核对固定哈希后携带该内核。安装和默认首次启动不下载内核。重新分发含核心的包时，必须同时遵守 qBittorrent、Qt、libtorrent、OpenSSL 及静态链接依赖的许可、版权通知和对应源码提供义务。
 

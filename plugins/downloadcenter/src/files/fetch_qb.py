@@ -9,8 +9,8 @@ from urllib.request import urlopen
 VERSION = '5.3.0'
 RELEASE = 'release-5.3.0_v2.1.2'
 ASSETS = {
-    'aarch64': '5e4eeeea0ca58f551f21d4071a9f97dca47fc27f9884214e12eb2cde113d8843',
-    'x86_64': '006071fb46f4223de042d1b7fed877e5d8ea9ed11066779c92ab889a658cc30b',
+    'aarch64': 'ac1e57089795270489491320c5fff0ceaed8e8910cf3abb6be597879408eb033',
+    'x86_64': '563e695a2b830e62e627e1ae403bcfcc494e444d5cabb5ecc1e09907353d8ed5',
 }
 
 
