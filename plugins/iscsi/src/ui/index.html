@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer"><title>iSCSI 存储</title><link rel="stylesheet" href="palette.css?v=1.0.1&amp;u=20261201g"><link rel="stylesheet" href="style.css?v=1.0.1&amp;u=20261201g"><style id="iscsi-pc-critical">/* PC client cache-proof overrides; keep in sync with style.css. */
+[data-minas-plugin="iscsi"] :is(input[type=text],input[type=number],input[type=search],select,textarea):not([type=checkbox]):not([type=radio]):not([role=switch]):not(.ui-select-native):not(.workbench-proxy-switch-input){box-sizing:border-box!important;min-height:44px!important;padding:10px 12px!important;border:1px solid var(--line,#e4eaf2)!important;border-radius:8px!important;background:var(--bg,#f5f7fb)!important;color:var(--text,#20242a)!important;font-family:var(--font-ui)!important;font-size:var(--type-field,16px)!important;font-weight:400!important;line-height:var(--type-field-line,24px)!important;box-shadow:none!important;outline:0!important}
+[data-minas-plugin="iscsi"] :is(input[type=text],input[type=number],input[type=search],select,textarea):not([type=checkbox]):not([type=radio]):not([role=switch]):not(.ui-select-native):not(.workbench-proxy-switch-input):hover:not(:disabled),[data-minas-plugin="iscsi"] :is(input[type=text],input[type=number],input[type=search],select,textarea):not([type=checkbox]):not([type=radio]):not([role=switch]):not(.ui-select-native):not(.workbench-proxy-switch-input):focus{border-color:var(--accent,#4f65d8)!important;background:var(--surface,#fff)!important;box-shadow:none!important;outline:0!important}
+[data-minas-plugin="iscsi"] :is(input[readonly],input:disabled):not([type=checkbox]):not([type=radio]):not([role=switch]){background:var(--soft,#edf1ff)!important;color:var(--muted,#536074)!important;box-shadow:none!important;cursor:default}
+[data-minas-plugin="iscsi"] :is(.page-heading,.section-heading){display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0;margin:0 0 14px}
+[data-minas-plugin="iscsi"] .page-heading>div,[data-minas-plugin="iscsi"] .section-heading>div{min-width:0}
+[data-minas-plugin="iscsi"] .iscsi-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start;margin-bottom:2px}
+[data-minas-plugin="iscsi"] .iscsi-form-grid>.field{min-width:0}
+[data-minas-plugin="iscsi"] .iscsi-form-grid>.field.wide{grid-column:1 / -1}
+[data-minas-plugin="iscsi"] .iscsi-form-grid .field>span:first-child{display:block;margin:0 0 6px;color:var(--muted,#5b6675)!important;font-size:var(--type-field,16px)!important;font-weight:600!important;line-height:var(--type-field-line,24px)!important;letter-spacing:.01em}
+[data-minas-plugin="iscsi"] .iscsi-form-grid input,[data-minas-plugin="iscsi"] .iscsi-form-grid select,[data-minas-plugin="iscsi"] .iscsi-form-grid textarea{width:100%;min-width:0}
+[data-minas-plugin="iscsi"] .wd-lun.lun-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg,#f8fafc);box-shadow:none}
+[data-minas-plugin="iscsi"] .lun-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-bottom:14px}
+[data-minas-plugin="iscsi"] .panel-actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+[data-minas-plugin="iscsi"] .iscsi-footer-actions{justify-content:flex-end;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* PC: make all text fields match the light/thin/small look of numeric fields. */
+[data-minas-plugin="iscsi"] :is(.t-name,.t-iqn,.t-chapuser,.t-chapsecret,.lun-name,.lun-size,.lun-pool,.lun-dir,.dir-picker input,input[type=text],input[type=number],input:not([type])):not([type=checkbox]):not([type=radio]):not([role=switch]):not(.ui-select-native):not(.workbench-proxy-switch-input){
+  box-sizing:border-box!important;min-height:32px!important;height:32px!important;padding:5px 10px!important;
+  border:1px solid #e6eaf0!important;border-radius:8px!important;background:#fff!important;color:#20242a!important;
+  font-family:inherit!important;font-size:13px!important;font-weight:400!important;line-height:20px!important;
+  box-shadow:none!important;outline:0!important;
+}
+[data-minas-plugin="iscsi"] :is(.t-name,.t-iqn,.lun-name,.lun-pool,.lun-dir):is(:hover,:focus),
+[data-minas-plugin="iscsi"] :is(input[type=text],input[type=number]):is(:hover,:focus){border-color:#c8d2e0!important;background:#fff!important;box-shadow:none!important;outline:0!important}
+</style></head>
+<body><div data-minas-plugin="iscsi"><div class="minas-plugin-body"><main class="shell">
+<header class="plugin-header"><div><div class="eyebrow">XIAOMI SMART STORAGE</div><h1>iSCSI 存储</h1></div><button id="refresh" class="icon-button refresh-control" type="button" aria-label="刷新状态" title="刷新状态"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 9 M20 4v5h-5"/></svg></button></header>
+<p id="error" class="notice warning" role="alert" hidden></p>
+<p id="pending" class="notice info" role="status" hidden></p>
+<nav class="tabs" aria-label="iSCSI 存储功能"><button type="button" class="tab active" data-page="status">状态</button><button type="button" class="tab" data-page="targets">Target 管理</button><button type="button" class="tab" data-page="sessions">在线会话</button><button type="button" class="tab" data-page="settings">全局设置</button><button type="button" class="tab" data-page="audit">操作记录</button><button type="button" class="tab" data-page="about">说明</button></nav>
+
+<section id="page-status" class="page active">
+  <section class="wd-overview" aria-label="iSCSI 当前状态"><div class="wd-status-grid">
+    <div class="wd-status-item"><span>全局总开关</span><strong id="stGlobal" class="status-pill" role="status">读取中</strong></div>
+    <div class="wd-status-item"><span>iSCSI 服务</span><strong id="stService" class="status-pill">读取中</strong></div>
+    <div class="wd-status-item"><span>服务端口（固定）</span><strong id="stPort">3260</strong></div>
+    <div class="wd-status-item"><span>IO 线程</span><strong id="stThreads">—</strong></div>
+    <div class="wd-status-item"><span>Target 数</span><strong id="stTargets">—</strong></div>
+    <div class="wd-status-item"><span>LUN 数</span><strong id="stLuns">—</strong></div>
+    <div class="wd-status-item"><span>在线会话</span><strong id="stSessions">—</strong></div>
+    <div class="wd-status-item"><span>生效配置版本</span><strong id="stRevision">—</strong></div>
+    <div class="wd-status-item"><span>上次应用</span><strong id="stApplied">—</strong></div>
+  </div></section>
+  <section class="panel"><div class="panel-head"><h2>Target 概览</h2><span class="pill">iSCSI Target</span></div><div class="panel-body"><div class="wd-table-wrap"><table class="wd-table"><thead><tr><th>名称</th><th>TID</th><th>IQN</th><th>状态</th><th>LUN</th><th>会话</th></tr></thead><tbody id="stTargetRows"><tr><td colspan="6">读取中</td></tr></tbody></table></div><p class="note">Target 由 root 应用代理依据已保存配置创建；保存后最长约 15 秒生效。禁用 Target 不会删除 LUN 文件。</p></div></section>
+  <section class="panel"><div class="panel-head"><h2>能力边界自检</h2><span class="pill">设备视角</span></div><div class="panel-body"><div id="capResult" class="wd-checks"><p class="note">尚未检测</p></div></div><div class="panel-actions"><button id="showCapabilities" type="button">查看能力边界</button></div></section>
+</section>
+
+<section id="page-targets" class="page">
+  <div class="section-heading page-heading"><div><h2>Target 管理</h2><p>在这里定义 Target 及其 LUN。点击保存后由 root 代理校验并应用；CHAP 密码仅保存在你自己的加密数据目录，界面不会回显完整密码。</p></div></div>
+  <div id="targetEditor"><p class="note">读取中…</p></div>
+  <div class="panel-actions iscsi-add-target"><button id="addTarget" type="button">+ 添加 Target</button></div>
+  <p id="targetSaveResult" class="notice info" role="status" hidden></p>
+  <p id="targetError" class="notice error form-feedback" role="alert" tabindex="-1" hidden></p>
+  <div class="panel-actions iscsi-footer-actions"><button id="reloadTargets" type="button">重新读取</button><button id="saveTargets" class="primary" type="button">保存 Target 配置</button></div>
+</section>
+
+<section id="page-sessions" class="page">
+  <section class="panel"><div class="panel-head"><h2>在线会话</h2><span class="pill">已连接 initiator</span></div><div class="panel-body"><div id="sessionRows"><p class="note">读取中…</p></div></div><div class="panel-actions"><button id="refreshSessions" type="button">刷新会话</button></div></section>
+</section>
+
+<section id="page-settings" class="page">
+  <section class="panel"><div class="panel-head"><h2>全局总开关</h2><span id="cfgGlobalPill" class="pill">—</span></div><div class="panel-body"><label class="setting-row"><span>启用 iSCSI Target<small>关闭后停止 tgtd 服务，3260 端口不再监听；配置保留。</small></span><input id="cfgEnabled" type="checkbox" aria-label="启用 iSCSI Target"></label><label class="setting-row"><span>IO 线程数<small>并发处理能力，1-16；已实测 4 线程较单线程翻倍。改动会重启服务。</small></span><input id="cfgThreads" type="number" min="1" max="16" step="1" inputmode="numeric"></label></div><div class="panel-actions"><button id="saveSettings" class="primary" type="button">保存设置</button><button id="resetConfig" type="button">恢复默认</button></div></section>
+</section>
+
+<section id="page-audit" class="page"><section class="panel"><div class="panel-head"><h2>配置操作记录</h2><span class="pill">仅本插件保存</span></div><div id="auditRows" class="panel-body events"><p class="note">暂无操作记录</p></div><div class="panel-actions"><button id="loadAudit" type="button">刷新记录</button></div></section></section>
+
+<section id="page-about" class="page"><section class="panel"><div class="panel-head"><h2>关于本插件</h2><span class="pill">请先看这里</span></div><div class="panel-body wd-about">
+<h3>它是什么</h3><p>本插件把这台小米智能存储变成一个标准的 iSCSI Target（服务端），你的电脑 / 群晖 / 飞牛用系统自带的 iSCSI 发起程序连接后，会得到一块像本地硬盘一样的磁盘，可在「磁盘管理」里初始化、分区、格式化。</p>
+<h3>技术实现与限制</h3><ul><li>设备内核未编译 LIO target，插件使用<strong>用户态 tgtd</strong>（tgt 1.0.98）提供标准 iSCSI 协议，兼容性已在 Windows 实机验证。</li><li>服务端口固定 <strong>3260</strong>，不可修改（主流 NAS 同样固定该端口）。</li><li>LUN 是<strong>稀疏文件</strong>（Thin Provisioning）：创建时几乎不占空间，按实际写入增长；删除 LUN 需要从文件层面确认，本界面不会自动删除数据文件。</li><li>速度受用户态转发与存储池 FUSE 层影响，实测约 100 MB/s 级别；这是当前硬件/内核条件下的合理水平。</li><li>支持 CHAP 单向认证（用户登录名 + 12-16 位字母数字密码）与按 initiator IQN 的访问控制；群晖/飞牛上常见的双向 CHAP、多会话共享文件系统等高级项不在本版本范围。</li></ul>
+<h3>如何连接</h3><p>在电脑的 iSCSI 发起程序里，目标服务器填设备 IP 或主机名，端口 3260，发现后连接对应 IQN 的 Target；若启用了 CHAP，在「高级」里填写用户名与密码。连上后到磁盘管理初始化新磁盘即可。切勿让多台主机同时写入同一未做集群文件系统的 LUN。</p>
+<h3>权限模型</h3><p id="aboutPermission">—</p>
+</div></section></section>
+
+<footer id="pluginVersion">插件版本 1.0.1 · iSCSI Target 控制台</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dirPicker" class="wd-picker-dialog" aria-labelledby="dirPickerTitle">
+  <div class="wd-picker-head"><h2 id="dirPickerTitle">选择磁盘目录</h2><button type="button" class="wd-picker-close" data-dir-close aria-label="关闭目录选择">×</button></div>
+  <div class="wd-picker-body">
+    <p class="note">只显示你自己的数据目录中已存在的文件夹；点击文件夹进入，选中当前目录即可用作 LUN 存放位置。</p>
+    <div class="wd-picker-path"><span id="dirCurrent">读取中…</span><button type="button" id="dirUp">上一层</button></div>
+    <div id="dirEntries" class="wd-picker-entries"><p class="note">读取中…</p></div>
+    <div class="wd-picker-new"><input id="dirNewName" type="text" maxlength="255" placeholder="新文件夹名称"><button type="button" id="dirMkdir">新建文件夹</button></div>
+  </div>
+  <div class="wd-picker-foot"><button type="button" id="dirCancel">取消</button><button type="button" id="dirSelect" class="primary">选中当前目录</button></div>
+</dialog>
+</main></div></div><script src="client-bridge.js?v=1.0.1&amp;u=20261201g"></script><script src="app.js?v=1.0.1&amp;u=20261201g"></script><script>(function(){function install(){var src=document.getElementById('iscsi-pc-critical');var root=document.querySelector('[data-minas-plugin="iscsi"]');if(!src||!root||document.getElementById('iscsi-pc-critical-runtime'))return;var el=document.createElement('style');el.id='iscsi-pc-critical-runtime';el.textContent=src.textContent;root.appendChild(el);}setTimeout(install,0);setTimeout(install,250);setTimeout(install,1200);})();</script></body></html>

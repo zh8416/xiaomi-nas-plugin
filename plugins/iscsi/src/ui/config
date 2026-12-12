@@ -1,0 +1,28 @@
+{
+  "title": "iSCSI 存储",
+  "desc": "iSCSI Target 管理：LUN、IQN、CHAP 认证、访问控制与在线会话",
+  "icon": "/iscsi.icon",
+  "type": "url",
+  "permission": [
+    "admin"
+  ],
+  "dev_type": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "url": [
+    {
+      "dev_type": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "url": "/index.html?v=1.0.1&u=20261201g#/"
+    }
+  ],
+  "sortid": 32,
+  "widget": []
+}

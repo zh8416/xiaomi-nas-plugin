@@ -1,0 +1,8 @@
+{
+  "format": 2,
+  "plugin": "iscsi",
+  "privileged": false,
+  "service": false,
+  "dependencies": [],
+  "ports": []
+}

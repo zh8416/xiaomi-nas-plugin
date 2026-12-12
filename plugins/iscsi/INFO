@@ -1,0 +1,20 @@
+{
+  "plugin": "iscsi",
+  "name": "iSCSI 存储",
+  "id": 19103,
+  "version": "1.0.1",
+  "tags": [
+    "tool"
+  ],
+  "timestamp": 1796200000,
+  "desc": "iSCSI Target 管理：LUN、IQN、CHAP 认证、访问控制与在线会话",
+  "developer": "zh8416",
+  "publisher": "Local",
+  "changelog": "1.0.1：修复 PC 客户端缓存导致界面不刷新，统一 Target 表单与输入框样式；1.0.0 首个版本：用户态 tgtd Target、稀疏文件 LUN、CHAP 单向认证、按 initiator IQN 访问控制、在线会话与全局开关。",
+  "system": false,
+  "size": 2534488,
+  "port": "",
+  "type": "standard",
+  "forceupgrade": false,
+  "ext": {}
+}

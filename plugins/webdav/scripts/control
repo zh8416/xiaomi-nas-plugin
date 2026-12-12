@@ -1,0 +1,5 @@
+#!/bin/sh
+# CGI-only plugin: no local service, no privileged module, no systemd unit.
+# The root-side apply agent is installed once by installer/deploy.sh and is
+# driven by cron + the Xiaomi boot check; enabling the UI never changes it.
+exit 0

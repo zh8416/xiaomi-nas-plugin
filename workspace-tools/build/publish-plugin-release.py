@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
-REPOSITORY = 'daixu0502/xiaomi-nas-plugin'
+REPOSITORY = 'zh8416/xiaomi-nas-plugin'
 
 
 def openssl(args):

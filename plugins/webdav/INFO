@@ -1,0 +1,20 @@
+{
+  "plugin": "webdav",
+  "name": "WebDAV 控制",
+  "id": 19101,
+  "version": "1.0.0",
+  "tags": [
+    "tool"
+  ],
+  "timestamp": 1794200000,
+  "desc": "WebDAV 总开关、端口、账号权限、根路径与访问日志",
+  "developer": "zh8416",
+  "publisher": "Local",
+  "changelog": "1.0.0 首个版本：总开关、5005/5006 自定义端口、按 u 账号启停与根路径、连接与文件访问日志。",
+  "system": false,
+  "size": 248735,
+  "port": "",
+  "type": "standard",
+  "forceupgrade": false,
+  "ext": {}
+}

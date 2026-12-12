@@ -12,8 +12,11 @@ import time
 
 VERSION = '2.0.14'
 PLUGINS = ('dockermanager', 'mihomo', 'taskcenter', 'nascenter',
-           'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor')
-PRIVILEGED = frozenset(PLUGINS) - {'quickshare', 'downloadcenter'}
+           'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor',
+           'webdav', 'iscsi')
+# webdav/iscsi are CGI-only plugins driven by root-side agents installed by
+# their own deploy.sh; they never get a privileged module or a sudo rule.
+PRIVILEGED = frozenset(PLUGINS) - {'quickshare', 'downloadcenter', 'webdav', 'iscsi'}
 SERVERS = frozenset(('mihomo', 'quickshare', 'downloadcenter'))
 BASE = Path('/data/minas/plugins/manager')
 RECOVERY = Path('/data/minas/plugins/recovery')

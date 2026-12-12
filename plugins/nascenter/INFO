@@ -8,7 +8,7 @@
   ],
   "timestamp": 1794808020,
   "desc": "性能、硬盘健康、网络和服务管理",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "维护期间可查看概览详情和 SMART 信息，修正服务重启与自动修复同时执行时的锁等待。",
   "system": false,

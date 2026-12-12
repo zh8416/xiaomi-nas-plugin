@@ -8,7 +8,7 @@
   ],
   "timestamp": 1795683389,
   "desc": "Mihomo 代理管理",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "重新打开 Mihomo 仅恢复进行中的后台更新，已结束的更新进度卡在退出后收起。",
   "system": false,

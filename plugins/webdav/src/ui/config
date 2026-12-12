@@ -1,0 +1,28 @@
+{
+  "title": "WebDAV 控制",
+  "desc": "WebDAV 总开关、端口、账号权限、根路径与访问日志",
+  "icon": "/webdav.icon",
+  "type": "url",
+  "permission": [
+    "admin"
+  ],
+  "dev_type": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "url": [
+    {
+      "dev_type": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "url": "/index.html#/"
+    }
+  ],
+  "sortid": 31,
+  "widget": []
+}

@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import stat
 
-NAMES = ('mihomo', 'downloadcenter', 'dockermanager', 'nascenter', 'taskcenter', 'quickshare', 'sshrecovery', 'mediaeditor')
+NAMES = ('mihomo', 'downloadcenter', 'dockermanager', 'nascenter', 'taskcenter', 'quickshare', 'sshrecovery', 'mediaeditor', 'webdav', 'iscsi')
 for user_home in sorted(Path('/home').glob('u[0-9]*')):
     registry_path = Path('/data/plugin') / (user_home.name + '.list')
     try:

@@ -8,7 +8,7 @@
   ],
   "timestamp": 1794808020,
   "desc": "临时下载链接与文件上传入口",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "修复旧版文件快传自动修复中断后监听服务未恢复的问题，恢复时保留现有分享和服务密钥。",
   "system": false,

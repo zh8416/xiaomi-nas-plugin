@@ -8,7 +8,7 @@
   ],
   "timestamp": 1794808020,
   "desc": "手动开启 SSH、恢复主机密钥与登录公钥",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "更新公共恢复和权限组件，修正中断维护后操作持续受限的问题。",
   "system": false,

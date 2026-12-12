@@ -25,7 +25,7 @@ import array
 sys.dont_write_bytecode = True
 BASE = Path('/data/minas/plugins/recovery')
 DATA = Path('/data/minas/plugins/data')
-PLUGINS = {'mihomo', 'dockermanager', 'taskcenter', 'nascenter', 'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor'}
+PLUGINS = {'mihomo', 'dockermanager', 'taskcenter', 'nascenter', 'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor', 'webdav', 'iscsi'}
 SERVERS = {'mihomo', 'quickshare', 'downloadcenter'}
 MANAGED = SERVERS | {'taskcenter'}
 UNIT = 'minas-plugin-recovery-v2'

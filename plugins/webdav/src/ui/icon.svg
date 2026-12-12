@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="WebDAV 控制">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3496d6"/><stop offset="1" stop-color="#1b4a91"/></linearGradient></defs>
+  <circle cx="150" cy="150" r="116" fill="url(#g)"/>
+  <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 196V112m0 0-20 20m20-20 20 20"/>
+    <path d="M196 104v84m0 0-20-20m20 20 20-20"/>
+    <path d="M104 220h92"/>
+  </g>
+</svg>

@@ -6,7 +6,8 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 PLUGINS = ('dockermanager', 'mihomo', 'taskcenter', 'nascenter',
-           'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor')
+           'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor',
+           'webdav', 'iscsi')
 COMPONENTS = {
     'privileged': 'plugins/common/privileged/common/privileged_runtime.py',
     'recovery': 'plugins/common/recovery/recovery.py',

@@ -1,0 +1,44 @@
+name: 源码一致性检查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 生成文件同步检查
+        run: |
+          python3 -B workspace-tools/sync/sync_versions.py --check
+          python3 -B workspace-tools/sync/sync-plugin-updater.py --check
+          python3 -B workspace-tools/sync/sync-ui-controls.py --check
+
+      - name: Python 语法编译
+        run: |
+          python3 -B -m compileall -q \
+            plugins/common \
+            plugins/dockermanager plugins/downloadcenter plugins/mediaeditor \
+            plugins/mihomo plugins/nascenter plugins/quickshare \
+            plugins/sshrecovery plugins/taskcenter plugins/webdav plugins/iscsi \
+            workspace-tools
+
+      - name: 插件与套件完整性归属检查
+        run: |
+          python3 -B workspace-tools/checks/audit-plugin-integrity.py

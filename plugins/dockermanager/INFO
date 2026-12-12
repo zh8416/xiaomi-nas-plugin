@@ -8,7 +8,7 @@
   ],
   "timestamp": 1794808020,
   "desc": "容器、镜像与存储卷管理",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "用统一进度卡显示容器升级阶段和 Docker 后台操作；重新打开只恢复在运行的任务，已结束的状态不再重复展示。",
   "system": false,

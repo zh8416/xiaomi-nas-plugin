@@ -1,0 +1,5 @@
+#!/bin/sh
+# CGI-only plugin: no local service, no privileged module, no systemd unit.
+# The root-side apply agent and the tgtd systemd service are installed once by
+# installer/deploy.sh and driven by cron + the Xiaomi boot check.
+exit 0

@@ -2,7 +2,7 @@
 
 [返回简单使用步骤](../../scripts/README.md)
 
-本目录提供首次开启 SSH、安装 SSH 开机恢复、修复 Docker 网络、升级与回退 Docker，以及迁移自定义数据目录的脚本，与七插件统一维护在 [xiaomi-nas-plugin 仓库](https://github.com/daixu0502/xiaomi-nas-plugin)。
+本目录提供首次开启 SSH、安装 SSH 开机恢复、修复 Docker 网络、升级与回退 Docker，以及迁移自定义数据目录的脚本，与七插件统一维护在 [xiaomi-nas-plugin 仓库](https://github.com/zh8416/xiaomi-nas-plugin)。
 
 ## 选择脚本
 
@@ -99,7 +99,7 @@ bash scripts/xiaomi-storage-open-ssh-wsl-1.0.9.462.sh 192.168.31.100 \
 
 ### 一直等待任务或提示临时共享未清理
 
-[issue #3](https://github.com/daixu0502/xiaomi-nas-plugin/issues/3) 对应的问题已在开启脚本 **2.2.2** 修复。请先重新下载脚本，再重试：
+[issue #3](https://github.com/zh8416/xiaomi-nas-plugin/issues/3) 对应的问题已在开启脚本 **2.2.2** 修复。请先重新下载脚本，再重试：
 
 - 原厂 Samba 的强制创建权限会把任务文件变成 `0764`，Cron 会报 `BAD FILE MODE` 并拒绝运行。新版只在本次临时共享内覆盖强制权限，上传文件为 root 所有的 `0644`，保留其他共享设置。
 - `smbclient allinfo` 对不存在的文件也可能返回退出码 `0`。新版根据明确的“文件不存在”状态确认删除，网络或认证错误仍按失败处理，避免误报清理成功。

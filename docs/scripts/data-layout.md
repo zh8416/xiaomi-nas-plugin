@@ -5,7 +5,7 @@
 | 位置 | 用途 |
 | --- | --- |
 | `privileged/` | 公共权限入口、模块、授权、任务和跨插件锁 |
-| `plugins/data/<用户>/<插件>/` | 八插件的持久配置与状态 |
+| `plugins/data/<用户>/<插件>/` | 十插件的持久配置与状态 |
 | `plugins/data/<用户>/mediaeditor/protected/` | root 保护的影视修改计划、参考与数据库备份；与用户 etc/var 平级 |
 | `privileged/modules/mediaeditor/var/` | 跨账号影视编辑全局写锁，root 私有 |
 | `plugins/manager/` | 公共安装代码；transactions 为 root 0700 的未完成事务和回退材料 |

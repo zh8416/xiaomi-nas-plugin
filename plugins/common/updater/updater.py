@@ -27,12 +27,12 @@ import urllib.request
 import uuid
 
 sys.dont_write_bytecode = True
-VERSION = '2.0.4'
-REPOSITORY = 'daixu0502/xiaomi-nas-plugin'
+VERSION = '2.0.5'
+REPOSITORY = 'zh8416/xiaomi-nas-plugin'
 BASE = Path('/data/minas/plugins/updater')
 RECOVERY = Path('/data/minas/plugins/recovery')
 HOMES = Path('/home')
-PLUGINS = ('dockermanager', 'mihomo', 'taskcenter', 'nascenter', 'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor')
+PLUGINS = ('dockermanager', 'mihomo', 'taskcenter', 'nascenter', 'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor', 'webdav', 'iscsi')
 ENV = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1'}
 MAX_PACKAGE = 256 * 1024 * 1024
 MAX_TREE = 768 * 1024 * 1024

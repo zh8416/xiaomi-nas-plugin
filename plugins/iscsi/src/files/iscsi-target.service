@@ -1,0 +1,18 @@
+[Unit]
+Description=iSCSI Target (user-space tgtd) for Xiaomi Smart Storage
+After=network-online.target webdav.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/bin/sh /data/minas/iscsi-target/bin/tgtd-start.sh
+ExecStop=/bin/sh /data/minas/iscsi-target/bin/tgtd-stop.sh
+KillMode=none
+Restart=always
+RestartSec=3
+TimeoutStopSec=8
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

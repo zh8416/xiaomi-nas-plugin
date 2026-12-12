@@ -9,6 +9,7 @@
 - [WSL/NAS 安装器入口与残缺卸载实测](installer-shell-validation-20261031.md)
 - [目录整理与发布验证](repository-layout.md)
 - [构建和检查命令](../workspace-tools/README.md)
+- [本 fork 的构建与更新源说明](fork-update-guide.md)：签名密钥、GitHub Actions 工作流、十个插件与更新源切换
 
 ## 独立脚本
 

@@ -9,7 +9,7 @@ IPv4 出口异常来自 `mi_docker.globals.iptables=0`：Docker 不生成 bridge
 ```sh
 # 下载到一个新的私有临时目录；先检查，再明确修复。
 work=$(mktemp -d /tmp/minas-network.XXXXXXXX) && chmod 700 "$work"
-curl -fL https://raw.githubusercontent.com/daixu0502/xiaomi-nas-plugin/main/scripts/fix-docker-bridge.sh -o "$work/fix-docker-bridge.sh"
+curl -fL https://raw.githubusercontent.com/zh8416/xiaomi-nas-plugin/main/scripts/fix-docker-bridge.sh -o "$work/fix-docker-bridge.sh"
 sh "$work/fix-docker-bridge.sh" --check
 sh "$work/fix-docker-bridge.sh" --apply
 ```

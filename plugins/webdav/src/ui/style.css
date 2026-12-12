@@ -1,0 +1,458 @@
+[data-minas-plugin="webdav"] *{box-sizing:border-box}
+[data-minas-plugin="webdav"],[data-minas-plugin="webdav"] .minas-plugin-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;line-height:1.6;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+[data-minas-plugin="webdav"] :is(p,span,label,strong,output,h1,h2,h3,li,small,button,input,select,textarea,td,th,code){font-family:inherit}
+[data-minas-plugin="webdav"] [hidden]{display:none!important}
+[data-minas-plugin="webdav"] .shell{width:100%;margin:auto;padding:22px clamp(16px,2vw,32px) 32px;min-height:100dvh;max-width:1180px}
+[data-minas-plugin="webdav"] button{min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:600;transition:background .15s,box-shadow .15s}
+[data-minas-plugin="webdav"] button:hover:not(:disabled){background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-minas-plugin="webdav"] button:focus-visible,[data-minas-plugin="webdav"] input:focus-visible,[data-minas-plugin="webdav"] select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-minas-plugin="webdav"] button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+[data-minas-plugin="webdav"] button:disabled{background:var(--disabled-bg);color:var(--disabled-text);border-color:var(--disabled-border);cursor:not-allowed}
+[data-minas-plugin="webdav"] .icon-button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;padding:9px;flex-shrink:0}
+[data-minas-plugin="webdav"] svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-minas-plugin="webdav"] input[type="text"],[data-minas-plugin="webdav"] input[type="number"],[data-minas-plugin="webdav"] select{width:100%;min-height:40px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px}
+[data-minas-plugin="webdav"] input[type="checkbox"]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
+[data-minas-plugin="webdav"] code{background:var(--soft);border-radius:5px;padding:1px 5px;font-size:13px;color:var(--text)}
+[data-minas-plugin="webdav"] .notice.info{background:var(--soft);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 14px;margin:10px 0}
+[data-minas-plugin="webdav"] .wd-overview{margin:16px 0}
+[data-minas-plugin="webdav"] .wd-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--card-gap)}
+[data-minas-plugin="webdav"] .wd-status-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:78px}
+[data-minas-plugin="webdav"] .wd-status-item>span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+[data-minas-plugin="webdav"] .wd-status-item>strong{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"] .status-pill[data-state="on"]{color:var(--success)}
+[data-minas-plugin="webdav"] .status-pill[data-state="off"]{color:var(--red)}
+[data-minas-plugin="webdav"] .wd-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px}
+[data-minas-plugin="webdav"] .wd-table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+[data-minas-plugin="webdav"] .wd-table th,[data-minas-plugin="webdav"] .wd-table td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+[data-minas-plugin="webdav"] .wd-table th{background:var(--sidebar);color:var(--muted);font-weight:600;white-space:nowrap}
+[data-minas-plugin="webdav"] .wd-table tr:last-child td{border-bottom:0}
+[data-minas-plugin="webdav"] .wd-table td input[type="text"]{min-width:220px}
+[data-minas-plugin="webdav"] .wd-table td .wd-account{font-weight:700;white-space:nowrap}
+[data-minas-plugin="webdav"] .wd-log-wrap{max-height:440px;overflow-y:auto}
+[data-minas-plugin="webdav"] .wd-log td{font-size:12px;white-space:nowrap}
+[data-minas-plugin="webdav"] .wd-log td:nth-child(5){white-space:normal;overflow-wrap:anywhere;min-width:180px}
+[data-minas-plugin="webdav"] .wd-result-ok{color:var(--success);font-weight:700}
+[data-minas-plugin="webdav"] .wd-result-no{color:var(--red);font-weight:700}
+[data-minas-plugin="webdav"] .wd-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+[data-minas-plugin="webdav"] .wd-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+[data-minas-plugin="webdav"] .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+[data-minas-plugin="webdav"] .field>span{font-weight:600;color:var(--text)}
+[data-minas-plugin="webdav"] .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+[data-minas-plugin="webdav"] .setting-row>span{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--text)}
+[data-minas-plugin="webdav"] .setting-row small{font-weight:400;color:var(--muted);font-size:12px;line-height:1.5}
+[data-minas-plugin="webdav"] .wd-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+[data-minas-plugin="webdav"] .wd-checks .wd-check-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+[data-minas-plugin="webdav"] .wd-urls{display:flex;flex-direction:column;gap:10px}
+[data-minas-plugin="webdav"] .wd-url-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+[data-minas-plugin="webdav"] .wd-url-row code{flex:1;min-width:220px;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"] .wd-about h3{margin:16px 0 6px;font-size:15px}
+[data-minas-plugin="webdav"] .wd-about h3:first-child{margin-top:0}
+[data-minas-plugin="webdav"] .wd-about ul{padding-left:20px;margin:6px 0 12px}
+[data-minas-plugin="webdav"] .wd-about li{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.65}
+[data-minas-plugin="webdav"] .events .wd-audit-item{border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}
+[data-minas-plugin="webdav"] .events .wd-audit-item:last-child{border-bottom:0}
+[data-minas-plugin="webdav"] .events .wd-audit-item span{color:var(--muted);margin-right:10px}
+@media(max-width:600px){[data-minas-plugin="webdav"] .shell{padding:16px 14px 28px}[data-minas-plugin="webdav"] .wd-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* BEGIN SHARED FORM CONTROLS */
+/* [data-minas-plugin="webdav"] is replaced with the plugin scope by sync-ui-controls.py. */
+/* Text metrics and font families are owned by typography.css. */
+[data-minas-plugin="webdav"] input[type="checkbox"]:not([role="switch"]),[data-minas-plugin="webdav"] input[type="radio"]{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:20px;height:20px;min-width:20px;min-height:20px;margin:0 6px 0 0;padding:0;border:1.5px solid var(--muted,#708096);border-radius:6px;background:var(--surface,#fff);vertical-align:middle;flex:0 0 20px;cursor:pointer;transition:background .15s,border-color .15s;position:relative;box-shadow:none}
+[data-minas-plugin="webdav"] input[type="radio"]{border-radius:50%}
+[data-minas-plugin="webdav"] input[type="checkbox"]:not([role="switch"]):checked,[data-minas-plugin="webdav"] input[type="checkbox"]:not([role="switch"]):indeterminate,[data-minas-plugin="webdav"] input[type="radio"]:checked{background:var(--accent,#2468bf);border-color:var(--accent,#2468bf)}
+[data-minas-plugin="webdav"] input[type="checkbox"]:not([role="switch"]):checked:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--on-accent,#fff);border-width:0 2px 2px 0;transform:rotate(45deg)}
+[data-minas-plugin="webdav"] input[type="checkbox"]:not([role="switch"]):indeterminate:after{content:"";position:absolute;left:4px;right:4px;top:8px;height:2px;background:var(--on-accent,#fff);border:0;transform:none}
+[data-minas-plugin="webdav"] input[type="radio"]:checked:after{content:"";position:absolute;inset:5px;background:var(--on-accent,#fff);border-radius:50%}
+[data-minas-plugin="webdav"] input[type="checkbox"]:disabled,[data-minas-plugin="webdav"] input[type="radio"]:disabled{opacity:.45;cursor:not-allowed}
+[data-minas-plugin="webdav"] input[type="checkbox"]:focus-visible,[data-minas-plugin="webdav"] input[type="radio"]:focus-visible,[data-minas-plugin="webdav"] .ui-select-trigger:focus-visible,[data-minas-plugin="webdav"] .ui-choice-panel button:focus-visible{outline:3px solid var(--accent,#2468bf);outline-offset:3px}
+[data-minas-plugin="webdav"] select.ui-select-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;padding:0!important;border:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important;opacity:0!important}
+[data-minas-plugin="webdav"] .ui-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;margin:0;padding:10px 13px;border:1px solid var(--line,#d4dce7);border-radius:10px;background:var(--surface,#fff);color:var(--text,#192b43);text-align:left;font-weight:400;cursor:pointer;box-shadow:0 1px 2px #152a4010}
+[data-minas-plugin="webdav"] .ui-select-trigger:hover:not(:disabled),[data-minas-plugin="webdav"] .ui-select-trigger[aria-expanded="true"]{border-color:var(--accent,#2468bf);background:var(--soft,#edf3ff)}
+[data-minas-plugin="webdav"] .ui-select-trigger:disabled{opacity:.5;cursor:not-allowed}
+[data-minas-plugin="webdav"] .ui-select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+[data-minas-plugin="webdav"] .ui-select-chevron{width:8px;height:8px;flex:0 0 8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:-4px 3px 0 0;opacity:.65}
+[data-minas-plugin="webdav"] .ui-choice-layer{position:fixed;inset:0;z-index:100;pointer-events:none;background:transparent;box-sizing:border-box;isolation:isolate}
+[data-minas-plugin="webdav"] .ui-choice-layer.ui-choice-local{position:absolute}
+[data-minas-plugin="webdav"] .ui-choice-panel{position:absolute;display:flex;flex-direction:column;visibility:hidden;pointer-events:auto;max-height:360px;min-height:0;margin:0;padding:6px;border:1px solid var(--line,#d4dce7);border-radius:12px;background:var(--surface,#fff);color:var(--text,#192b43);box-shadow:0 8px 28px #08152726,0 2px 6px #08152712;text-align:left;box-sizing:border-box;gap:6px;overflow:hidden}
+[data-minas-plugin="webdav"] .ui-choice-options{min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:5px;padding:3px;scrollbar-width:thin}
+[data-minas-plugin="webdav"] .ui-choice-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:40px;height:auto;flex:0 0 auto;margin:0;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;text-align:left;font-size:14px;font-weight:400;white-space:normal;line-height:1.6;cursor:pointer}
+[data-minas-plugin="webdav"] .ui-choice-option:hover:not(:disabled){background:var(--bg,#eef2f7)}
+[data-minas-plugin="webdav"] .ui-choice-option[aria-selected="true"]{background:var(--soft,#edf3ff);border-color:var(--accent,#2468bf);color:var(--accent,#2468bf);font-weight:600}
+[data-minas-plugin="webdav"] .ui-choice-option:disabled{opacity:.45;cursor:not-allowed}
+[data-minas-plugin="webdav"] .ui-choice-copy{overflow-wrap:anywhere;min-width:0}
+[data-minas-plugin="webdav"] .ui-choice-mark{flex:0 0 20px;font-size:18px;text-align:center}
+[data-minas-plugin="webdav"] .ui-choice-group{font-size:13px;color:var(--muted,#708096);padding:8px 13px 2px}
+[data-minas-plugin="webdav"] .ui-choice-empty{padding:24px 12px;text-align:center;color:var(--muted,#708096)}
+[data-minas-plugin="webdav"] .ui-choice-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line,#d4dce7);padding:8px 4px 2px;color:var(--muted,#708096);font-size:13px;flex-shrink:0}
+[data-minas-plugin="webdav"] .ui-choice-done{background:var(--accent,#2468bf);color:var(--on-accent,#fff);border:0;border-radius:9px;padding:9px 18px;cursor:pointer}
+[data-minas-plugin="webdav"] .ui-choice-layer [hidden],[data-minas-plugin="webdav"] .ui-select-trigger[hidden]{display:none!important}
+@media(max-width:600px){[data-minas-plugin="webdav"] .ui-choice-option{min-height:44px}}
+@media(forced-colors:active){[data-minas-plugin="webdav"] input[type="checkbox"],[data-minas-plugin="webdav"] input[type="radio"]{appearance:auto}[data-minas-plugin="webdav"] .ui-choice-option[aria-selected="true"]{outline:2px solid Highlight}}
+/* END SHARED FORM CONTROLS */
+
+/* BEGIN SHARED TYPOGRAPHY */
+/* Scoped text metrics. Reuse host fonts; desktop readability has its own scale. */
+[data-minas-plugin="webdav"]{--type-body:14px;--type-body-line:22px;--type-title:24px;--type-title-line:32px;--type-heading:16px;--type-heading-line:24px;--type-subheading:15px;--type-subheading-line:22px;--type-dialog:18px;--type-dialog-line:26px;--type-helper:12px;--type-helper-line:18px;--type-notice:13px;--type-notice-line:21px;--type-code:14px;--type-code-line:22px;--type-eyebrow:11px;--type-eyebrow-line:16px;--type-field:14px;--type-field-line:22px;--type-metric:24px;--type-metric-line:32px;--type-table-heading:13px;--type-table-heading-line:20px;--type-selection:16px;--type-selection-line:24px;--font-ui:"MiSans","MiSans VF","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--font-code:ui-monospace,"Cascadia Code",Consolas,"SFMono-Regular",Menlo,var(--font-ui),monospace;--text:#22252a;--muted:#6b7280;font-family:var(--font-ui);font-size:var(--type-body);font-weight:400;line-height:var(--type-body-line);font-synthesis:none;letter-spacing:normal;text-shadow:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+[data-minas-plugin="webdav"].desktop-client{--type-body:16px;--type-body-line:24px;--type-title:22px;--type-title-line:30px;--type-heading:18px;--type-heading-line:26px;--type-subheading:16px;--type-subheading-line:24px;--type-dialog:20px;--type-dialog-line:28px;--type-helper:14px;--type-helper-line:21px;--type-notice:16px;--type-notice-line:24px;--type-code:16px;--type-code-line:24px;--type-eyebrow:14px;--type-eyebrow-line:21px;--type-log:14px;--type-log-line:22px;--type-field:16px;--type-field-line:24px;--type-metric:24px;--type-metric-line:32px;--type-table-heading:14px;--type-table-heading-line:22px;--type-selection:17px;--type-selection-line:26px;--text:#20242a;--muted:#596273;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+@media(prefers-color-scheme:dark){[data-minas-plugin="webdav"]:not(.desktop-client){--text:#e6e8ed;--muted:#aeb5c1}}
+/* Retire legacy business-page sizes through inheritance. Keep semantic tiers
+   below authoritative; icon glyph sizes are independent of text metrics. */
+[data-minas-plugin="webdav"]:where(.desktop-client) :where(.minas-plugin-body) :where(main,section,article,nav,header,footer,div,span,p,label,ul,ol,li,dl,dt,dd,output,a,time,details,summary,fieldset,legend,table,thead,tbody,tr,th,td):not(:where(.confirm-icon,.dialog-icon,.mi-confirm-icon,.success-icon,.danger-icon,.tool-icon,.seed-file-icon,.bt-file-icon,.ui-choice-mark,[aria-hidden=true])){font-size:inherit!important;line-height:inherit!important}
+[data-minas-plugin="webdav"] .minas-plugin-body{font-family:var(--font-ui)!important;font-size:var(--type-body);font-weight:400;line-height:var(--type-body-line);letter-spacing:normal;text-shadow:none}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(h1,h2,h3,p,label,button,input,select,textarea,small,strong,b,summary,th,td,.tab,.technical,.ui-select-value,.ui-choice-copy){font-family:var(--font-ui)!important;font-style:normal;letter-spacing:normal;text-shadow:none}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(p,label,li,dt,dd,td){font-size:var(--type-body);line-height:var(--type-body-line);font-weight:400}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(strong,b){font-size:inherit;font-weight:500!important;line-height:inherit}
+[data-minas-plugin="webdav"] .minas-plugin-body h1,[data-minas-plugin="webdav"] .plugin-header h1{font-size:var(--type-title)!important;font-weight:600!important;line-height:var(--type-title-line)!important;letter-spacing:0}
+[data-minas-plugin="webdav"] .minas-plugin-body h2{font-size:var(--type-heading)!important;font-weight:500!important;line-height:var(--type-heading-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body h3{font-size:var(--type-subheading)!important;font-weight:500!important;line-height:var(--type-subheading-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.dialog-heading h2,.dialog-head h2,.mi-confirm-title,.mi-picker-title){font-size:var(--type-dialog)!important;font-weight:500!important;line-height:var(--type-dialog-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body button{font-weight:500!important;letter-spacing:normal;text-shadow:none}
+[data-minas-plugin="webdav"] .minas-plugin-body button:not(.icon-button):not(.close-button):not(.close-modal):not(.dialog-close):not(.ui-choice-close):not([aria-label^="关闭"]):not(#preview-close):not(#media-picker-close):not(#closeBrowser):not(#closeLink){font-size:var(--type-body)!important;line-height:var(--type-body-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){font-size:var(--type-body)!important;font-weight:400!important;line-height:var(--type-body-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(input,textarea)::placeholder{font-family:var(--font-ui);font-size:inherit;font-weight:400;letter-spacing:normal}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.tab,.tabs .tab){font-size:var(--type-body)!important;font-weight:400!important;line-height:var(--type-body-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.tab.active,.ui-choice-option[aria-selected=true]){font-weight:500!important}
+[data-minas-plugin="webdav"] .desktop-frame .tabs::before{font-family:var(--font-ui);font-size:var(--type-body);font-weight:500;line-height:var(--type-body-line);letter-spacing:normal}
+[data-minas-plugin="webdav"] .minas-plugin-body .eyebrow{font-family:var(--font-ui);font-size:var(--type-eyebrow)!important;font-weight:400!important;line-height:var(--type-eyebrow-line)!important;letter-spacing:.12em}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(small,.hint,.help,.sub,.technical,.field-note,.privacy-note,.plugin-footer,.plugin-status .status-description){font-family:var(--font-ui)!important;font-size:var(--type-helper)!important;font-weight:400!important;line-height:var(--type-helper-line)!important;letter-spacing:normal}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.note,.notice,.security-note,.warning-note,.form-feedback,.core-status,.connection){font-family:var(--font-ui);font-size:var(--type-notice)!important;font-weight:400!important;line-height:var(--type-notice-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.operation-warning,.confirm-message){font-size:var(--type-field)!important;font-weight:400!important;line-height:var(--type-field-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.field-title,.field-label,.form-grid label>span,.status-title,.row-title,.task-name){font-size:var(--type-field);font-weight:500!important;line-height:var(--type-field-line)}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.status-pill,.mini-badge,.badge){font-size:var(--type-helper);font-weight:500!important;line-height:var(--type-helper-line)}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.metric-value,.metric strong,.metrics strong,.metric-grid strong,.stat-value){font-family:var(--font-ui)!important;font-size:var(--type-metric);font-weight:500!important;line-height:var(--type-metric-line);font-variant-numeric:tabular-nums}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(th,summary){font-size:var(--type-table-heading);font-weight:500;line-height:var(--type-table-heading-line)}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.media-selection strong,.section-heading strong){font-size:var(--type-selection)!important;font-weight:500!important;line-height:var(--type-selection-line)!important}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(pre,code,kbd,samp,.code,.fingerprint,.interface-address,.log-view,#logText,#cleanupSamples,.config-editor,#configEditor){font-family:var(--font-code)!important;font-size:var(--type-code)!important;font-weight:400!important;line-height:var(--type-code-line)!important;letter-spacing:0;text-shadow:none;font-variant-ligatures:none}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(pre,code,.code,.log-view,#logText,#configEditor) *{font-family:inherit!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:0}
+[data-minas-plugin="webdav"] .minas-plugin-body :is(.ui-choice-copy,.ui-select-value){font-weight:inherit;line-height:var(--type-body-line)}
+[data-minas-plugin="webdav"] .minas-plugin-body .ui-choice-option[aria-selected=true] .ui-choice-copy{font-weight:500}
+/* Values, prose, metadata and multiline logs have distinct, consistent roles. */
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(.note,.notice,.security-note,.warning-note,.privacy-note,.field-note,.hint,.help,.form-feedback,.core-status,.connection,.readonly,.toast,.empty-state,.loading,.loading-row,.busy){font-size:var(--type-body)!important;line-height:var(--type-body-line)!important}
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(small,.sub,.technical,.plugin-footer,.plugin-status .status-description,.row-title span,.metric-grid>*>span,.metrics>*>span,.metric>span,.stat-label,.status-label,.status-pill,.mini-badge,.badge,.pill,.chip,.meta-chip,.ui-choice-group,.ui-choice-footer,.file-copy>span,.file-name,.event time,footer){font-size:var(--type-helper)!important;line-height:var(--type-helper-line)!important}
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(.ssh-status-item>span,.network-grid>*>span,.network-grid>*>small){font-size:var(--type-helper)!important;line-height:var(--type-helper-line)!important}
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(th,summary){font-size:var(--type-table-heading)!important;line-height:var(--type-table-heading-line)!important}
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(.metric-value,.metric strong,.metrics strong,.metric-grid strong,.stat-value,.ssh-status-item>strong,.network-grid strong){font-size:var(--type-metric)!important;line-height:var(--type-metric-line)!important}
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(pre,.log-view,#logText,#cleanupSamples,.config-editor,#configEditor){font-size:var(--type-log)!important;line-height:var(--type-log-line)!important}
+[data-minas-plugin="webdav"].desktop-client .minas-plugin-body :is(pre,.log-view,#logText,#cleanupSamples,.config-editor,#configEditor) *{font-size:inherit!important;line-height:inherit!important}
+@media(max-width:600px){[data-minas-plugin="webdav"] .minas-plugin-body :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not(.code):not(#configEditor){font-size:16px!important;line-height:24px!important}}
+/* END SHARED TYPOGRAPHY */
+
+/* BEGIN SHARED MOBILE NAVIGATION */
+/* One-row mobile navigation; desktop sidebars retain their existing layout. */
+[data-minas-plugin="webdav"] .tabs .tab{-webkit-tap-highlight-color:transparent}
+[data-minas-plugin="webdav"] .tabs .tab:focus:not(:focus-visible){outline:none}
+[data-minas-plugin="webdav"]:not(.desktop-client),[data-minas-plugin="webdav"]:not(.desktop-client) .minas-plugin-body,[data-minas-plugin="webdav"]:not(.desktop-client) .shell{overflow:visible}
+@supports(overflow-x:clip){[data-minas-plugin="webdav"]:not(.desktop-client),[data-minas-plugin="webdav"]:not(.desktop-client) .minas-plugin-body,[data-minas-plugin="webdav"]:not(.desktop-client) .shell{overflow-x:clip;overflow-y:visible}}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs{position:sticky!important;top:max(8px,env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:15;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch;gap:4px;width:100%;max-width:100%;min-height:52px;height:auto;max-height:none;padding:5px;margin:0 0 14px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding-inline:6px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 4px 16px rgba(20,35,55,.09);isolation:isolate}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs::-webkit-scrollbar{display:none}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs::before{display:none}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs .tab{flex:1 0 auto!important;min-width:max-content;width:auto!important;min-height:40px;height:auto;margin:0;padding:9px 12px;white-space:nowrap!important;overflow:visible;text-overflow:clip;text-align:center;border:0;border-radius:10px;background:transparent;color:var(--muted);box-shadow:none}
+/* Small fixed menus can share the row equally without changing scrolling menus. */
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs.tabs-equal .tab{flex:1 0 0!important;min-width:0;width:0!important;padding-inline:8px}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs .tab.active,[data-minas-plugin="webdav"]:not(.desktop-client) .tabs .tab[aria-current=page]{color:var(--accent);background:var(--soft);box-shadow:none}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+[data-minas-plugin="webdav"]:not(.desktop-client) .tabs .tab[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){[data-minas-plugin="webdav"]:not(.desktop-client) .tabs{scroll-behavior:auto}}
+/* END SHARED MOBILE NAVIGATION */
+
+/* BEGIN SHARED WORKBENCH */
+/* Clear workbench: one shared production skin; all selectors stay in this plugin. */
+[data-minas-plugin="webdav"].workbench-ui,[data-minas-plugin="webdav"].workbench-ui[data-theme=light]{--bg:#f5f7fb;--surface:#fff;--surface-solid:#fff;--text:#202c40;--muted:#69778c;--line:#e4eaf2;--sidebar:#fff;--accent:#4f65d8;--soft:#edf1ff;--on-accent:#fff;--red:#b92d40;--danger:#b92d40;--danger-soft:#fcebed;--success:#18734f;--amber:#966016;--warning:#966016;--warning-soft:#fff3d9;--disabled-bg:#e2e7ee;--disabled-text:#647084;--disabled-border:#ccd4df;--status-online:#147968;--status-online-bg:#e3f3ee;--status-online-border:rgba(13,141,131,.28);--status-online-ring:rgba(13,141,131,.13);--blue:var(--accent);--blue-dark:var(--accent);--blue-soft:var(--soft);--teal:var(--accent);--teal-dark:var(--accent);--teal-soft:var(--soft);--purple:var(--accent);--purple-dark:var(--accent);--purple-soft:var(--soft);--green-dark:var(--accent);--green-soft:var(--soft);--shadow:none;--card-radius:14px;--card-gap:18px;color-scheme:light}
+/* Desktop type sizes remain owned by typography.css. */
+/* Optional help stays compact; operational warnings remain outside disclosures. */
+[data-minas-plugin="webdav"].workbench-ui .help-details{margin-top:12px}
+[data-minas-plugin="webdav"].workbench-ui .help-details>summary{cursor:pointer;color:var(--muted);padding:4px 0}
+[data-minas-plugin="webdav"].workbench-ui .help-details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+[data-minas-plugin="webdav"].workbench-ui .help-details>p{margin:10px 0 0}
+[data-minas-plugin="webdav"].workbench-ui .scope-choice{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px}
+[data-minas-plugin="webdav"].workbench-ui .scope-choice>.sub{grid-column:2}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid>*{border:0;border-bottom:1px solid var(--line)}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid>:nth-child(even){border-left:1px solid var(--line)}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid>:nth-last-child(-n+2){border-bottom:0}
+@container workbench-page (min-width:620px){
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid>:nth-child(n){border-left:0;border-bottom:1px solid var(--line)}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid>:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+[data-minas-plugin="webdav"][data-minas-plugin=dockermanager].workbench-ui #page-containers>.metric-grid>:nth-last-child(-n+3){border-bottom:0}
+}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client{--text:#20242a;--muted:#536074}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .plugin-header h1{font-weight:600!important;letter-spacing:normal}
+[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body{background:var(--bg);color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui [hidden]{display:none!important}
+[data-minas-plugin="webdav"].workbench-ui .page{display:none}
+[data-minas-plugin="webdav"].workbench-ui .page.active{display:block;animation:none;opacity:1}
+[data-minas-plugin="webdav"].workbench-ui .plugin-header .eyebrow{display:none}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark]{--bg:#141a24;--surface:#1d2532;--surface-solid:#1d2532;--text:#e7edf7;--muted:#a4b0c3;--line:#303b4d;--sidebar:#19212e;--accent:#a4b4ff;--soft:#293452;--on-accent:#172049;--red:#ff9ba9;--danger:#ff9ba9;--danger-soft:#402b34;--success:#84d3b5;--status-online:#86d7c4;--status-online-bg:#263c37;--status-online-border:rgba(134,215,196,.4);--status-online-ring:rgba(134,215,196,.15);--amber:#efc181;--warning:#efc181;--warning-soft:#453724;--disabled-bg:#303b4d;--disabled-text:#b7c2d2;--disabled-border:#47556a;color-scheme:dark}
+[data-minas-plugin="webdav"].workbench-ui .shell{padding:22px 18px 30px}
+[data-minas-plugin="webdav"].workbench-ui .plugin-header{min-height:62px;margin-bottom:20px;gap:14px}
+[data-minas-plugin="webdav"].workbench-ui .plugin-header h1{font-weight:500!important;letter-spacing:-.02em}
+[data-minas-plugin="webdav"].workbench-ui .plugin-status{min-height:0;margin-bottom:18px;padding:15px 18px;border-radius:var(--card-radius);box-shadow:none;background:var(--surface)}
+[data-minas-plugin="webdav"].workbench-ui .tabs{box-shadow:none}
+[data-minas-plugin="webdav"].workbench-ui :is(.panel,.card,.container-card,.image-card,.volume-card,.task-card,.share-card,.disk-card){border:1px solid var(--line);border-radius:var(--card-radius);box-shadow:none;background:var(--surface)}
+[data-minas-plugin="webdav"].workbench-ui :is(.page,.editor-layout,.content-column)>:is(.panel,.card){margin-bottom:18px}
+[data-minas-plugin="webdav"].workbench-ui :is(.panel,.card){padding:20px}
+[data-minas-plugin="webdav"].workbench-ui :is(.panel,.card)>:is(h2,h3){margin-bottom:14px}
+[data-minas-plugin="webdav"].workbench-ui :is(.card-heading,.panel-heading,.section-heading){gap:14px;margin-bottom:16px}
+[data-minas-plugin="webdav"].workbench-ui :is(.card-heading,.panel-heading,.section-heading)>div{min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .section-heading>button{flex-shrink:0;white-space:nowrap}
+[data-minas-plugin="webdav"].workbench-ui :is(.card-heading,.panel-heading) p{margin-top:4px;color:var(--muted)}
+[data-minas-plugin="webdav"].workbench-ui .stack{gap:12px}
+[data-minas-plugin="webdav"].workbench-ui :is(.metric-grid,.metrics){border-radius:var(--card-radius);box-shadow:none;margin-bottom:18px}
+[data-minas-plugin="webdav"].workbench-ui :is(.metric-grid,.metrics)>:is(.metric,.metric-card,article){min-height:92px;padding:18px 20px;gap:6px;box-shadow:none}
+[data-minas-plugin="webdav"].workbench-ui :is(.metric-grid,.metrics)>*>strong{font-size:var(--type-metric)!important;line-height:var(--type-metric-line)!important;font-weight:500!important}
+[data-minas-plugin="webdav"].workbench-ui :is(.group-row,.provider-row,.detail-item,.detail-row,.task-row,.service-row){background:var(--surface);border-color:var(--line);border-radius:10px}
+[data-minas-plugin="webdav"].workbench-ui :is(.button,.primary-button,.secondary-button,.danger-button,.action-button,button.primary,button.secondary,button.danger,.pick-trigger){min-height:38px;border-radius:8px;padding:7px 13px;box-shadow:none;font-weight:500}
+[data-minas-plugin="webdav"].workbench-ui :is(.button.secondary,.secondary-button,button.secondary,.action-button){background:var(--surface);border-color:var(--line);color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui :is(.button.primary,.primary-button,button.primary){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+[data-minas-plugin="webdav"].workbench-ui :is(input,textarea,select,.ui-select-trigger,.mi-select-trigger):not([type=checkbox]):not([type=radio]):not([role=switch]){border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui :is(.actions,.button-row,.panel-actions,.form-actions){gap:9px}
+[data-minas-plugin="webdav"].workbench-ui :is(.status-pill,.mini-badge,.badge,.pill){border-radius:6px;font-weight:500}
+[data-minas-plugin="webdav"].workbench-ui :is(.table-scroll,.table-responsive){min-width:0;max-width:100%}
+[data-minas-plugin="webdav"].workbench-ui :is(th,td){border-color:var(--line)}
+[data-minas-plugin="webdav"].workbench-ui :is(.modal,.dialog,.sheet,.detail-sheet,.mi-picker-sheet,.mi-confirm-dialog,dialog){border-color:var(--line);border-radius:18px;background:var(--surface-solid);color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui .toast{z-index:95}
+/* The host already supplies the window title. Keep only navigation and content. */
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame{display:grid;grid-template-columns:176px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;background:var(--bg)}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.tabs{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;min-height:0;max-height:none;padding:22px 12px 14px;gap:5px;margin:0;border:0;border-right:1px solid var(--line);border-radius:0;background:var(--surface);overflow:auto}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.tabs::before{display:none!important;content:none!important}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.tabs .tab{flex:0 0 auto;display:block;min-height:40px;width:100%;padding:9px 12px;border-radius:8px;background:transparent;color:var(--muted);text-align:left;box-shadow:none}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.tabs .tab.active{background:var(--soft);color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.shell{grid-column:2;grid-row:1;display:block;width:100%;height:100%;min-width:0;max-height:100%;padding:28px 28px 34px;margin:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+[data-minas-plugin="webdav"].workbench-ui .shell{container:workbench-page / inline-size}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .plugin-header{min-height:42px;margin-bottom:22px;align-items:center}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.tabs>.workbench-version{display:block!important;flex:0 0 auto;width:100%;min-width:0;max-width:100%;margin-top:auto;padding:28px 10px 0;text-align:left;font-size:var(--type-helper)!important;line-height:var(--type-helper-line)!important;color:var(--muted);overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .workbench-version *{font-size:inherit!important;line-height:inherit!important}
+[data-minas-plugin="webdav"].workbench-ui .workbench-version-line{display:block;max-width:100%;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame.desktop-compact{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame.desktop-compact>.tabs{grid-column:1;grid-row:1;flex-direction:row;flex-wrap:wrap;align-content:flex-start;height:auto;max-height:180px;width:100%;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line);gap:3px 7px}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame.desktop-compact>.tabs .tab{width:auto;flex:1 0 auto;text-align:center;padding:7px 9px;min-height:36px}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame.desktop-compact>.tabs>.workbench-version{flex-basis:100%;padding:4px 9px 0;margin:0;font-size:var(--type-helper)!important;line-height:var(--type-helper-line)!important}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame.desktop-compact>.shell{grid-column:1;grid-row:2;width:100%;height:100%;padding:20px 16px 28px}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame.desktop-compact>.shell :is(.grid,.engine-grid,.form-grid,.field-grid,.editor-layout){grid-template-columns:minmax(0,1fr)}
+/* Shared form and list geometry retains all original controls and labels. */
+[data-minas-plugin="webdav"].workbench-ui .form-body{gap:16px}
+[data-minas-plugin="webdav"].workbench-ui :is(.form-grid,.field-grid,.engine-grid){gap:16px}
+[data-minas-plugin="webdav"].workbench-ui :is(.form-body label,.field-grid label){min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .media-selection{border:1px solid var(--line);border-radius:var(--card-radius);padding:16px 18px;margin:0 0 18px;background:var(--surface);box-shadow:none}
+[data-minas-plugin="webdav"].workbench-ui .media-selection>div{min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .media-selection strong{overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .interface-item{background:var(--bg);border:0;border-radius:10px;padding:16px}
+[data-minas-plugin="webdav"].workbench-ui :is(.workbench-overview,.workbench-grid){display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui :is(.workbench-overview,.workbench-grid)>*{min-width:0;width:100%;max-width:none!important;justify-self:stretch}
+[data-minas-plugin="webdav"].workbench-ui .workbench-grid>:is(.panel,.card){margin:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-grid>:last-child:nth-child(odd){grid-column:1/-1}
+[data-minas-plugin="webdav"].workbench-ui .workbench-overview>:is(.metric-grid,.card){margin:0;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-overview>.workbench-full{grid-column:1/-1}
+[data-minas-plugin="webdav"].workbench-ui .workbench-overview>.metric-grid{grid-column:1/-1}
+[data-minas-plugin="webdav"].workbench-ui .workbench-full{grid-column:1/-1}
+@container workbench-page (min-width:640px){[data-minas-plugin="webdav"].workbench-ui :is(.workbench-overview,.workbench-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-minas-plugin="webdav"].workbench-ui .workbench-subnav{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-subnav button{min-height:38px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-subnav button[aria-selected=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui :is(#containerList,#imageList,#volumeList,#networkList,#shareList,#taskList,#historyList){background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);padding:18px;gap:0}
+[data-minas-plugin="webdav"].workbench-ui :is(#containerList,#imageList,#volumeList,#networkList,#shareList,#taskList,#historyList)>:is(.task-card,.share-card,.container-card,.resource-card){width:100%;max-width:none;margin:0;padding:18px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+[data-minas-plugin="webdav"].workbench-ui :is(#containerList,#imageList,#volumeList,#networkList,#shareList,#taskList,#historyList)>:first-child{padding-top:0}
+[data-minas-plugin="webdav"].workbench-ui :is(#containerList,#imageList,#volumeList,#networkList,#shareList,#taskList,#historyList)>:last-child{border-bottom:0;padding-bottom:0}
+[data-minas-plugin="webdav"].workbench-ui #download-settings-engines>div{grid-column:1/-1;width:100%}
+[data-minas-plugin="webdav"].workbench-ui .workbench-media-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+[data-minas-plugin="webdav"].workbench-ui .workbench-media-columns>:is(#episode-pane,#relation-pane){grid-column:1/-1}
+
+[data-minas-plugin="webdav"].workbench-ui #keyManager{width:min(620px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:20px;overflow:auto;text-align:left}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>#keyManager{max-height:calc(100% - 28px)}
+[data-minas-plugin="webdav"].workbench-ui #keyManager>.panel{margin-top:16px}
+[data-minas-plugin="webdav"].workbench-ui .dialog-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+[data-minas-plugin="webdav"].workbench-ui .create-share-dialog{width:min(600px,calc(100% - 28px));text-align:left;max-height:calc(100dvh - 28px);overflow:auto}
+[data-minas-plugin="webdav"].workbench-ui .create-share-dialog>.panel{padding:0;margin:18px 0;border:0;border-radius:0;background:transparent}
+[data-minas-plugin="webdav"].workbench-ui .create-share-dialog>.security-note{margin-top:16px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-share-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-minas-plugin="webdav"].workbench-ui .workbench-share-metrics>article{border-top:0;border-left:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-share-metrics>article+article{border-left:1px solid var(--line)}
+[data-minas-plugin="webdav"].workbench-ui .share-head{align-items:center}
+[data-minas-plugin="webdav"].workbench-ui .share-actions{justify-content:flex-end}
+[data-minas-plugin="webdav"][data-minas-plugin=sshrecovery].workbench-ui .panel{padding:0;overflow:hidden}
+[data-minas-plugin="webdav"][data-minas-plugin=sshrecovery].workbench-ui :is(.panel-head,.panel-body,.panel-actions){padding-left:18px;padding-right:18px}
+[data-minas-plugin="webdav"][data-minas-plugin=sshrecovery].workbench-ui .panel-head{padding-top:16px;padding-bottom:13px;background:var(--surface)}
+[data-minas-plugin="webdav"][data-minas-plugin=sshrecovery].workbench-ui .panel-actions{padding-top:13px;padding-bottom:16px;background:var(--surface)}
+[data-minas-plugin="webdav"][data-minas-plugin=sshrecovery].workbench-ui .ssh-overview{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-radius);box-shadow:none}
+[data-minas-plugin="webdav"][data-minas-plugin=sshrecovery].workbench-ui .grid{gap:18px}
+@media(max-width:760px){
+[data-minas-plugin="webdav"].workbench-ui .workbench-overview{grid-template-columns:minmax(0,1fr)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-overview>.workbench-full{grid-column:auto}
+[data-minas-plugin="webdav"].workbench-ui :is(.metric-grid,.metrics)>:is(.metric,.metric-card,article){min-height:76px;padding:13px 12px}
+[data-minas-plugin="webdav"].workbench-ui :is(.panel,.card){padding:17px}
+[data-minas-plugin="webdav"].workbench-ui .media-selection{align-items:flex-start;gap:12px;flex-wrap:wrap}
+[data-minas-plugin="webdav"].workbench-ui .media-selection>button{flex:0 0 auto}
+}
+
+/* Compact workbench rows preserve secondary operations behind a disclosure. */
+[data-minas-plugin="webdav"].workbench-ui .workbench-more{flex:0 0 auto;min-width:0;max-width:100%}
+[data-minas-plugin="webdav"].workbench-ui .workbench-more-body{display:flex;flex:1 0 100%;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-width:100%}
+[data-minas-plugin="webdav"].workbench-ui .workbench-more[aria-expanded=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-next{display:flex;flex-wrap:wrap;gap:10px 24px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);margin-bottom:18px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-next>div{min-width:0;flex:1}
+[data-minas-plugin="webdav"].workbench-ui .workbench-next strong{display:block;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .workbench-toggle{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:transparent;color:var(--muted);padding:5px 0;white-space:nowrap}
+[data-minas-plugin="webdav"].workbench-ui .workbench-toggle::after{content:'';width:36px;height:22px;border-radius:20px;background:var(--disabled-bg);box-shadow:inset 0 0 0 1px var(--line);background-image:radial-gradient(circle at 11px 11px,var(--surface) 7px,transparent 8px)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-toggle[aria-checked=true]::after{background-color:var(--accent);background-image:radial-gradient(circle at 25px 11px,var(--on-accent) 7px,transparent 8px)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-chart{display:block;width:100%;height:130px;margin-top:16px;border-bottom:1px solid var(--line);overflow:visible}
+[data-minas-plugin="webdav"].workbench-ui .workbench-chart polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+[data-minas-plugin="webdav"].workbench-ui .workbench-chart .upload{stroke:var(--success)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-chart-caption{display:flex;justify-content:space-between;gap:12px;color:var(--muted);margin-top:8px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-steps{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+[data-minas-plugin="webdav"].workbench-ui .workbench-steps span{padding:7px 12px;color:var(--muted);border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-steps [aria-current=step]{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-checks{display:grid;gap:12px;padding:0;list-style:none}
+[data-minas-plugin="webdav"].workbench-ui .workbench-checks li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-checks li>span{min-width:0;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .workbench-dialog{width:min(780px,calc(100% - 28px));padding:20px;overflow:auto;text-align:left}
+[data-minas-plugin="webdav"].workbench-ui .workbench-dialog pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.workbench-dialog{max-height:calc(100% - 28px)}
+[data-minas-plugin="webdav"].workbench-ui :is(#containerList,#taskList,#shareList) .resource-meta{font-size:var(--type-helper);color:var(--muted)}
+
+
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] :is(pre,.log-view,.config-editor,#configEditor,.selected-path,.interface-item,.field-box,.readonly){background:var(--bg);color:var(--text);border-color:var(--line)}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] :is(.metric-grid,.metrics,.ssh-status-grid)>*{background:transparent}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] :is(.status-pill.running,.status-pill.online,.status-pill.healthy,.badge.enabled){color:var(--success);background:#213d35;border-color:#355b4e}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] :is(.status-pill.stopped,.status-pill.offline,.status-pill.neutral,.badge.inactive){color:var(--muted);background:var(--bg);border-color:var(--line)}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] :is(.status-pill.warning,.badge.warning){color:var(--warning);background:var(--warning-soft);border-color:#6a5532}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] :is(.status-pill.failed,.badge.failed){color:var(--danger);background:var(--danger-soft);border-color:#67404b}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] dialog::backdrop{background:#0009}
+
+
+
+/* Explicit theme choice is scoped to this plugin, including native fields. */
+[data-minas-plugin="webdav"].workbench-ui .workbench-header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto;max-width:100%}
+[data-minas-plugin="webdav"].workbench-ui .workbench-theme{display:block;margin:0;min-width:0;width:136px;flex:0 0 136px}
+[data-minas-plugin="webdav"].workbench-ui .plugin-header{flex-wrap:wrap}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row-content{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row-content>:is(.resource-head,.resource-meta,.task-head,.share-head,.share-meta,p){margin:0;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row-content :is(h3,p,.resource-title){min-width:0;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0;margin:14px 0 0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row-actions>.badge{align-self:center;flex:0 0 auto;margin:0;white-space:nowrap}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row-actions .workbench-toggle{flex:0 0 auto;min-width:36px;min-height:38px;padding:7px 0}
+[data-minas-plugin="webdav"].workbench-ui .resource-filters{margin:18px 0 14px;gap:16px}
+[data-minas-plugin="webdav"].workbench-ui .resource-filters>:is(p,.filter-bar){margin:0}
+[data-minas-plugin="webdav"].workbench-ui .metric-current-node{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line)!important}
+[data-minas-plugin="webdav"].workbench-ui .metric-current-node>strong{width:100%;max-width:none;font-size:var(--type-body)!important;line-height:var(--type-body-line)!important;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui #emergencyCommand{display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:100px;margin:12px 0;resize:vertical;font-family:var(--font-code)!important;user-select:text;-webkit-user-select:text}
+[data-minas-plugin="webdav"].workbench-ui .command-copy{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+[data-minas-plugin="webdav"].workbench-ui .command-copy>span{color:var(--muted)}
+@container workbench-page (min-width:600px){
+[data-minas-plugin="webdav"].workbench-ui :is(#containerList,#imageList,#networkList,#volumeList,#taskList,#historyList,#templateList,#shareList,#tasks,#history)>.workbench-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row>.workbench-row-content{grid-column:1;grid-row:1}
+[data-minas-plugin="webdav"].workbench-ui .workbench-row>.workbench-row-actions{grid-column:2;grid-row:1;max-width:340px;margin:0;align-self:center}
+}
+@media(max-width:420px){[data-minas-plugin="webdav"].workbench-ui .workbench-header-actions{gap:8px}[data-minas-plugin="webdav"].workbench-ui .workbench-theme{width:124px;flex-basis:124px}}
+
+/* Match SSH recovery's circular refresh control and rotate its own glyph. */
+[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body button.refresh-control{display:inline-grid;place-items:center;flex:0 0 40px;box-sizing:border-box;width:40px;height:40px;min-width:40px;min-height:40px;padding:9px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);box-shadow:none;line-height:1;transition:background .15s,box-shadow .15s}
+[data-minas-plugin="webdav"].workbench-ui .refresh-control svg{display:block!important;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:center}
+[data-minas-plugin="webdav"].workbench-ui .refresh-control:hover:not(:disabled){background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .refresh-control:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[data-minas-plugin="webdav"].workbench-ui .refresh-control[aria-busy=true] svg,
+[data-minas-plugin="webdav"].workbench-ui .refresh-control[data-workbench-refreshing=true] svg,
+[data-minas-plugin="webdav"].workbench-ui .refresh-control.is-loading svg{animation:minas-workbench-refresh .8s linear infinite}
+[data-minas-plugin="webdav"].workbench-ui .refresh-control[aria-busy=true]::before{content:none!important;display:none!important}
+[data-minas-plugin="webdav"].workbench-ui .refresh-control[data-workbench-refreshing=true]{cursor:progress}
+@keyframes minas-workbench-refresh{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){[data-minas-plugin="webdav"].workbench-ui .refresh-control[aria-busy=true] svg,[data-minas-plugin="webdav"].workbench-ui .refresh-control[data-workbench-refreshing=true] svg,[data-minas-plugin="webdav"].workbench-ui .refresh-control.is-loading svg{animation:none}}
+
+/* Restrained feedback; never move layout or suggest an operation succeeded. */
+[data-minas-plugin="webdav"].workbench-ui button{--button-focus:var(--accent);transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,filter .16s ease}
+[data-minas-plugin="webdav"].workbench-ui button.danger,[data-minas-plugin="webdav"].workbench-ui button.danger-button{--button-focus:var(--danger)}
+[data-minas-plugin="webdav"].workbench-ui button:focus-visible{outline:2px solid var(--button-focus);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+[data-minas-plugin="webdav"].workbench-ui button:hover:not(:disabled):not([aria-disabled=true]){border-color:var(--button-focus);filter:brightness(.96);box-shadow:0 2px 7px #17263c14}
+[data-minas-plugin="webdav"].workbench-ui[data-theme=dark] button:hover:not(:disabled):not([aria-disabled=true]){filter:brightness(1.12)}
+}
+[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body button.danger:hover:not(:disabled):not([aria-disabled=true]),[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body button.danger-button:hover:not(:disabled):not([aria-disabled=true]),[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body button.danger:focus-visible,[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body button.danger-button:focus-visible{border-color:var(--danger)!important;outline-color:var(--danger)!important}
+[data-minas-plugin="webdav"].workbench-ui button:active:not(:disabled):not([aria-disabled=true]){filter:brightness(.92)}
+@media(prefers-reduced-motion:reduce){[data-minas-plugin="webdav"].workbench-ui button{transition:none}}
+/* END SHARED WORKBENCH */
+
+/* BEGIN SHARED ONLINE UPDATE */
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-entry{cursor:pointer;outline-offset:4px;transition:color .15s}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-entry:hover{color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-entry:focus-visible{outline:2px solid var(--accent);border-radius:6px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-entry[data-update-available=true] .workbench-version-line:first-child{display:flex;align-items:center;justify-content:inherit;gap:5px;flex-wrap:nowrap;white-space:nowrap}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>.tabs>.workbench-version.workbench-update-entry{padding-left:4px;padding-right:4px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-entry[data-update-available=true] .workbench-version-line:first-child::after{content:"NEW";display:inline-block;flex:0 0 auto;padding:1px 5px;border:1px solid var(--accent);border-radius:5px;background:var(--soft);color:var(--accent);font-family:var(--font-ui);font-size:10px;line-height:15px;font-weight:600;letter-spacing:.3px;vertical-align:middle}
+[data-minas-plugin="webdav"].workbench-ui:not(.desktop-client) .workbench-update-entry[data-update-available=true] .workbench-version-line:first-child{justify-content:center}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-dialog{box-sizing:border-box;width:min(640px,calc(100% - 28px));max-height:calc(100dvh - 32px);padding:0;overflow:auto;border:1px solid var(--line);background:var(--surface-solid);color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-dialog::backdrop{background:#17263c66}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--surface-solid)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-heading h2{margin:0;font-size:var(--type-dialog);font-weight:600}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-content{display:flex;flex-direction:column;gap:16px;padding:20px;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-content p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-versions>div{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:10px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-versions span{color:var(--muted)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-versions strong{font-weight:500;font-size:var(--type-heading)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-status{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-status-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-status-row p{flex:1 1 180px;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-package{color:var(--muted);overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-details{margin-top:8px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-details summary{width:fit-content;color:var(--muted);cursor:pointer;outline-offset:3px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-notes{margin:0;padding:14px;height:auto!important;min-height:0!important;max-height:180px!important;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border:1px solid var(--line);border-radius:10px;font-family:inherit}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-heading h3{margin:0 0 4px;font-size:var(--type-heading);font-weight:500}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-heading p,[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-help{color:var(--muted);font-size:var(--type-helper)!important;line-height:var(--type-helper-line)!important}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy label{display:flex;flex-direction:column;gap:8px;margin:0;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy label.workbench-proxy-toggle{position:relative;display:block;flex:0 0 42px;width:42px;height:24px;margin:0;padding:0;cursor:pointer}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy input.workbench-proxy-switch-input{position:absolute;z-index:1;inset:0;opacity:0!important;width:42px!important;height:24px!important;min-width:42px!important;min-height:24px!important;margin:0;padding:0;cursor:pointer}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-track{display:block;box-sizing:border-box;width:42px;height:24px;border:1px solid var(--line);border-radius:20px;background:var(--disabled-bg);transition:background .15s,border-color .15s}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-track::after{content:"";display:block;width:16px;height:16px;margin:3px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-input:checked+.workbench-proxy-switch-track{background:var(--accent);border-color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-input:checked+.workbench-proxy-switch-track::after{transform:translateX(18px);background:var(--on-accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-input:focus-visible+.workbench-proxy-switch-track{outline:2px solid var(--accent);outline-offset:3px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-endpoint{display:flex;align-items:center;gap:10px;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-endpoint:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-endpoint svg{display:block;width:18px;height:18px;flex:0 0 18px;fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-endpoint input{box-sizing:border-box;flex:1 1 auto;min-width:0;min-height:44px;padding:10px 0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-help{margin:8px 0 16px!important}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth{padding-top:14px;border-top:1px solid var(--line)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth summary{display:flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:500;list-style:none}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth summary::before{content:"›";color:var(--muted);font-size:18px;line-height:1;transform:rotate(0deg);transition:transform .15s}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth[open] summary::before{transform:rotate(90deg)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth summary::-webkit-details-marker{display:none}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth summary span{padding:1px 6px;border-radius:5px;background:var(--soft);color:var(--muted);font-size:var(--type-helper)!important;font-weight:400}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth[open] .workbench-update-auth{margin-top:16px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy label.workbench-update-check{flex-direction:row;justify-content:flex-start;align-items:center;gap:9px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy input[type=checkbox]:not(.workbench-proxy-switch-input){box-sizing:border-box;flex:0 0 18px!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0;padding:0;accent-color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-auth input{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--line)!important;border-radius:8px;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:var(--type-field);font-weight:400;line-height:var(--type-field-line);outline:0;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-auth input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--soft)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-auth input::placeholder{color:var(--muted);opacity:.85}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy input:not([type=checkbox]){box-sizing:border-box;width:100%;min-width:0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-proxy .workbench-update-check{margin-top:14px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-footer button{flex:0 0 auto}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-content progress{display:block;width:100%;height:8px;accent-color:var(--accent);margin:0 0 12px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-status progress{margin:10px 0 0}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-log{max-height:150px;overflow:auto;list-style:none;padding:0;margin:0;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-log>li+li{margin-top:6px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-log:not(:empty){margin-top:10px}
+[data-minas-plugin="webdav"].workbench-ui .minas-plugin-body .workbench-update-notes{font-family:var(--font-ui)!important;font-size:var(--type-body)!important;line-height:var(--type-body-line)!important}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-error{color:var(--danger,#d02d46)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-update-confirm{padding:20px;border:1px solid var(--accent);border-radius:12px;background:var(--soft);color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-heading{display:flex;align-items:center;gap:12px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-heading h3{margin:0 0 4px;font-size:17px!important;font-weight:600;line-height:1.4;color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-heading p{font-size:14px!important;color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-heading strong{font-weight:600;font-variant-numeric:tabular-nums}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:var(--surface-solid);color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-description{margin-top:16px!important;font-size:15px!important;line-height:1.7!important;color:var(--text)}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-actions button{min-height:44px;min-width:100px;margin:0;font-size:14px!important}
+@media(max-width:520px){[data-minas-plugin="webdav"].workbench-ui .workbench-update-confirm{padding:16px}[data-minas-plugin="webdav"].workbench-ui .workbench-confirm-actions button{flex:1;min-width:0}}
+[data-minas-plugin="webdav"].workbench-ui [data-update=proxySaved]{color:var(--muted);font-size:var(--type-helper)!important;overflow-wrap:anywhere}
+[data-minas-plugin="webdav"].workbench-ui [data-update=proxySaved][data-state=saved]{color:var(--accent)}
+[data-minas-plugin="webdav"].workbench-ui.desktop-client .desktop-frame>dialog.workbench-update-dialog{max-height:calc(100% - 28px)}
+@media(max-width:520px){[data-minas-plugin="webdav"].workbench-ui .workbench-update-content{padding:16px;gap:14px}[data-minas-plugin="webdav"].workbench-ui .workbench-update-auth{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(prefers-reduced-motion:reduce){[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-track,[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-switch-track::after,[data-minas-plugin="webdav"].workbench-ui .workbench-proxy-auth summary::before{transition:none}}
+/* END SHARED ONLINE UPDATE */

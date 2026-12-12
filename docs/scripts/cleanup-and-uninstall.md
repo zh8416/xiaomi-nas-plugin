@@ -25,7 +25,7 @@ sh migrate-minas-data.sh --clean-residue
 
 清理取得安装器和公共组件锁，删除前重新核验目录身份及使用状态。逐层使用目录 FD，拒绝链接跳转、目录替换、挂载点及跨文件系统进入；用户缓存内容先降权再访问。无法证明归属的系统路径不纳入自动清理。
 
-## 卸载八个自定义插件
+## 卸载十个自定义插件
 
 ```sh
 sh migrate-minas-data.sh --uninstall mediaeditor --user u103868178

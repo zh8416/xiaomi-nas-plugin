@@ -1,11 +1,13 @@
 # 小米 NAS 插件与工具
 
-八个插件共用根目录的 `manage.sh` 安装、更新和卸载；另提供独立的 SSH、Docker 维护脚本。
+十个插件共用根目录的 `manage.sh` 安装、更新和卸载；另提供独立的 SSH、Docker 维护脚本。
 
 ## 选择插件
 
 | 插件 | 可以做什么 | 插件 ID |
 | --- | --- | --- |
+| [WebDAV 控制](plugins/webdav/README.md) | WebDAV 总开关、端口、账号路径与访问日志 | `webdav` |
+| [iSCSI 存储](plugins/iscsi/README.md) | iSCSI Target、LUN、CHAP 认证与在线会话 | `iscsi` |
 | [Docker 管理](plugins/dockermanager/README.md) | 管理容器、镜像、网络和日志 | `dockermanager` |
 | [Mihomo](plugins/mihomo/README.md) | 导入订阅、切换节点、管理代理 | `mihomo` |
 | [定时任务](plugins/taskcenter/README.md) | 定时开关容器、执行脚本和开机任务 | `taskcenter` |
@@ -19,10 +21,10 @@
 
 1. 在小米客户端登录 NAS，完成账号和存储池初始化。
 2. 确认电脑可以用 **root SSH** 登录 NAS。尚未开启 SSH 时，先看[独立脚本说明](scripts/README.md)，选择匹配固件的开启脚本。
-3. 准备完整离线套件 `xiaomi-nas-suite-发布标识-arm64.tar.gz`。本地构建产物在 `dist/`；已发布版本从[项目发布页](https://github.com/daixu0502/xiaomi-nas-plugin/releases)下载。首次安装请选择完整套件，单插件包和组件包用于在线更新。
+3. 准备完整离线套件 `xiaomi-nas-suite-发布标识-arm64.tar.gz`。本地构建产物在 `dist/`；已发布版本从[项目发布页](https://github.com/zh8416/xiaomi-nas-plugin/releases)下载。首次安装请选择完整套件，单插件包和组件包用于在线更新。
 4. Windows 用户在 **Ubuntu / WSL 终端**运行以下命令，Linux 用户使用终端。电脑需要 Python 3.9+、OpenSSH 客户端、tar 和 OpenSSL；NAS 需要 Python 3.9+、systemd 及原厂插件环境。安装器不会自动升级系统依赖。
 
-完整套件包含八插件、公共组件和校验过的 ARM64 默认内核，安装及默认首次启动可离线完成。导入网络订阅、下载文件等功能仍需要相应网络。
+完整套件包含十插件、公共组件和校验过的 ARM64 默认内核，安装及默认首次启动可离线完成。导入网络订阅、下载文件等功能仍需要相应网络。
 
 ## 安装：推荐使用中文菜单
 
@@ -54,7 +56,7 @@ sh manage.sh install --ip 192.168.31.100 --users u123456 --plugins mihomo,quicks
 # 为该账号安装这两个插件
 sh manage.sh install --ip 192.168.31.100 --users u123456 --plugins mihomo,quickshare
 
-# 为该账号安装全部八插件
+# 为该账号安装全部十插件
 sh manage.sh install --ip 192.168.31.100 --users u123456 --all-plugins
 ```
 
@@ -69,7 +71,7 @@ sh manage.sh reinstall --ip 192.168.31.100 --dry-run
 sh manage.sh reinstall --ip 192.168.31.100
 ```
 
-默认处理**所有账号已有的八类插件**，保留配置、任务、SSH 材料、已更新内核和原启停状态，不额外安装原来没有的插件。第二条会暂停相关服务并要求确认，请在没有下载、传输或关键任务的维护时间运行。切换前另行保存重要配置和应急材料。
+默认处理**所有账号已有的十类插件**，保留配置、任务、SSH 材料、已更新内核和原启停状态，不额外安装原来没有的插件。第二条会暂停相关服务并要求确认，请在没有下载、传输或关键任务的维护时间运行。切换前另行保存重要配置和应急材料。
 
 `reinstall` 是保留数据重装。**不要先卸载再安装来代替它，普通卸载会删除插件数据。**
 
@@ -81,7 +83,7 @@ sh manage.sh reinstall --ip 192.168.31.100
 
 公共安装引擎、恢复程序、更新器及权限共有代码会随插件按需在线升级，无需分别安装。**从更新器 2.0.0 首次升级时，先在线更新控制中心等有新版本的非内核插件一次，再更新 Mihomo 和下载中心**；这一步会将共有引擎和更新器升级到支持精简包的版本。旧于 2.0.0 或只安装了内核插件的设备，可用最新完整套件执行下面的 `update`，同样保留数据与启停状态。
 
-“更新代理”按 NAS 账号在八插件间共用，仅用于检查和下载安装包。需要时填写 HTTP/HTTPS 代理和认证信息；启用代理后连接失败不会自动改为直连。旧更新器必须先按上一节切换。
+“更新代理”按 NAS 账号在十插件间共用，仅用于检查和下载安装包。需要时填写 HTTP/HTTPS 代理和认证信息；启用代理后连接失败不会自动改为直连。旧更新器必须先按上一节切换。
 
 也可解压新完整套件，离线更新已安装插件：
 
@@ -144,7 +146,7 @@ xiaomi-nas-plugin/
 ├── docs/                 使用、开发和目录规范
 ├── plugins/
 │   ├── common/           公共组件与共享源码
-│   └── 八个插件目录/
+│   └── 十个插件目录/
 ├── scripts/              NAS 独立成品脚本
 ├── workspace-tools/      构建、同步、检查及独立脚本源码
 ├── manage.sh             唯一插件管理入口

@@ -1,16 +1,16 @@
-# 八插件统一仓库协作约定
+# 十插件统一仓库协作约定
 
 ## 源码与协作
 
-- 本目录是八插件及独立 NAS 工具的唯一开发、构建和 GitHub 提交来源；不用旧 WSL 副本覆盖它，不建立插件嵌套仓库。
+- 本目录是十插件及独立 NAS 工具的唯一开发、构建和 GitHub 提交来源；不用旧 WSL 副本覆盖它，不建立插件嵌套仓库。
 - 保留已有未提交改动。提交时在本 Windows 工作区创建独立工作树并核对远端；提交、推送、发布和部署各自遵守当前授权，不因本地整理自动执行。
-- 统一远端为 `https://github.com/daixu0502/xiaomi-nas-plugin`，不混入父工作区其他项目。
+- 统一远端为 `https://github.com/zh8416/xiaomi-nas-plugin`，不混入父工作区其他项目。
 
 ## 目录归属
 
 | 目录 | 内容与维护规则 |
 | --- | --- |
-| `plugins/<插件ID>/` | 八插件：根 INFO、src/files、src/ui、scripts/control、按需 etc；差异描述在 installer/ |
+| `plugins/<插件ID>/` | 十插件：根 INFO、src/files、src/ui、scripts/control、按需 etc；差异描述在 installer/ |
 | `plugins/common/manager/` | 统一安装引擎，唯一 Shell 入口是根 manage.sh |
 | `plugins/common/privileged/` | 权限共有代码；六插件私有模块只维护在各自 installer/common/modules/<插件>/ |
 | `plugins/common/recovery/`、`updater/` | 恢复观察程序、更新后台，不在插件中维护副本 |
@@ -47,5 +47,5 @@
 ## 文档
 
 - 根 README.md 集中提供通俗的安装、更新、保留数据重装和彻底卸载教程。
-- 各插件 README.md 只说明自身功能、使用、权限、数据和注意事项；通用安装教程链接回根 README，不复制八份。
+- 各插件 README.md 只说明自身功能、使用、权限、数据和注意事项；通用安装教程链接回根 README，不复制十份。
 - scripts/README.md 说明独立脚本用法，workspace-tools/README.md 说明维护流程。目录变动同步修改路径、文档链接、构建和忽略规则。

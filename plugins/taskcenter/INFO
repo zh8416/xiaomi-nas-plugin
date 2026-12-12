@@ -8,7 +8,7 @@
   ],
   "timestamp": 1794808020,
   "desc": "可视化任务计划与执行记录",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "维护期间可查看任务和模板，修正任务进程退出或设备重启后仍被判断为运行中的问题。",
   "system": false,

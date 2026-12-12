@@ -8,7 +8,7 @@
   ],
   "timestamp": 1794808020,
   "desc": "直链、磁链、BT 与 Tracker 管理",
-  "developer": "daixu0502",
+  "developer": "zh8416",
   "publisher": "Local",
   "changelog": "核心更新、后台任务与维护操作互斥，清理缓存后仍保留操作锁。",
   "system": false,
