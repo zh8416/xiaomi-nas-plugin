@@ -2,6 +2,7 @@
 import array, contextlib, ctypes, fcntl, json, os, pwd, re, socket, stat, subprocess, sys
 from pathlib import Path
 from layout import DATA, ENV, REGISTRY, SERVERS, plain, require, lock as maintenance_lock
+from layout import PRIVILEGED as PRIVILEGED_PLUGINS
 HOMES = Path('/home')
 PRIVILEGED = Path('/data/minas/privileged')
 def run(args, **kwargs):
@@ -211,7 +212,7 @@ def idle(user, plugin, home, uninstall=False, incomplete=False, repair=False):
                 fields = line.split()
                 require(not (int(fields[1].split(':')[1], 16) == port and fields[3] == '01'), '文件快传有活动连接，请传输完成后再更新')
     admin = PRIVILEGED / 'component_admin.py'
-    if plugin not in ('quickshare', 'downloadcenter') and admin.is_file():
+    if plugin in PRIVILEGED_PLUGINS and admin.is_file():
         if not uninstall and not repair:
             run(['/usr/bin/python3', '-I', '-B', admin, 'check', '--plugin', plugin, '--user', user], timeout=30)
         for relative in ('docker.lock', 'modules/mediaeditor/var/write.lock',

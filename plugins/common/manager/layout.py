@@ -10,7 +10,7 @@ import stat
 import tempfile
 import time
 
-VERSION = '2.0.14'
+VERSION = '2.0.15'
 PLUGINS = ('dockermanager', 'mihomo', 'taskcenter', 'nascenter',
            'sshrecovery', 'quickshare', 'downloadcenter', 'mediaeditor',
            'webdav', 'iscsi')
